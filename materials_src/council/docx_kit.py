@@ -71,21 +71,21 @@ def _page_field(paragraph):
     run._r.append(end)
 
 
-def _header_footer(container, is_header: bool):
+def _header_footer(container, is_header: bool, header_text: str, footer_text: str):
     p = container.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.space_after = Pt(0)
     p.paragraph_format.space_before = Pt(0)
     if is_header:
-        run = p.add_run(f"{UNIVERSITY_SHORT}  ·  Ученый совет  ·  молодежная политика")
+        run = p.add_run(header_text)
         set_run_font(run, 10, MUTED, italic=True)
     else:
-        run = p.add_run("Доклад  ·  2025/26 и перспективы 2026/27      ")
+        run = p.add_run(footer_text + "      ")
         set_run_font(run, 10, MUTED)
         _page_field(p)
 
 
-def new_doc() -> Document:
+def new_doc(header_text: str | None = None, footer_text: str | None = None) -> Document:
     doc = Document()
     section = doc.sections[0]
     section.page_width = Mm(210)
@@ -97,6 +97,8 @@ def new_doc() -> Document:
     section.header_distance = Cm(0.6)
     section.footer_distance = Cm(0.5)
     section.different_first_page_header_footer = True
+    header_text = header_text or f"{UNIVERSITY_SHORT}  ·  Ученый совет  ·  молодежная политика"
+    footer_text = footer_text or "Доклад  ·  2025/26 и перспективы 2026/27"
 
     normal = doc.styles["Normal"]
     _style_font(normal, 14, INK)
@@ -104,8 +106,8 @@ def new_doc() -> Document:
     normal.paragraph_format.space_before = Pt(0)
     normal.paragraph_format.line_spacing = 1.15
 
-    _header_footer(section.header, True)
-    _header_footer(section.footer, False)
+    _header_footer(section.header, True, header_text, footer_text)
+    _header_footer(section.footer, False, header_text, footer_text)
     section.first_page_header.paragraphs[0].text = ""
     section.first_page_footer.paragraphs[0].text = ""
 

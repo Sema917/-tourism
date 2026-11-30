@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from build_achievements import build as build_achievements
 from build_pptx import build as build_pptx
 from build_report import build as build_report
 
@@ -14,8 +15,10 @@ from build_report import build as build_report
 def main():
     report = build_report()
     slides = build_pptx()
+    achievements = build_achievements()
     print(report)
     print(slides)
+    print(achievements)
 
 
 if __name__ == "__main__":
